@@ -1,0 +1,25 @@
+{
+  "name": "aws_training",
+  "version": "1.0.0",
+  "description": "aws training",
+  "main": "app.js",
+  "scripts": {
+    "test": "npm start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DimaSosnovskyi/aws_training.git"
+  },
+  "keywords": [
+    "aws"
+  ],
+  "author": "Dmytro Sosnovskyi",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/DimaSosnovskyi/aws_training/issues"
+  },
+  "homepage": "https://github.com/DimaSosnovskyi/aws_training#readme",
+  "devDependencies": {
+    "aws-cdk": "^2.1126.0"
+  }
+}
