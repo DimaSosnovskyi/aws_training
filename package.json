@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/DimaSosnovskyi/aws_training#readme",
   "devDependencies": {
+    "@types/node": "^25.9.3",
     "aws-cdk": "^2.1126.0"
   }
 }
