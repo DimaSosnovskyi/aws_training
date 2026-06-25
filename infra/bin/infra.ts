@@ -7,8 +7,13 @@ import * as cdk from 'aws-cdk-lib/core';
 import { DeployWebAppStack } from '../lib/deploy-web-app-stack';
 import { HelloLambdaStack } from '../lib/hello-lambda/hello-lambda-stack';
 import { ProductServiceLambdaStack } from '../lib/product-service/product-service.stack';
+import { ProductSqsStack } from '../lib/product-sqs/product-sqs-stack';
+import { ProductSnsStack } from '../lib/product-sns/product-sns-stack';
+import { DynamoStack } from '../lib/dynamoDb/dynamo-db.stack';
 
 const app = new cdk.App();
+
+const dynamoStack = new DynamoStack(app, 'DynamoStack');
 new DeployWebAppStack(app, 'DeployWebAppStack', {
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,
@@ -25,9 +30,10 @@ new DeployWebAppStack(app, 'DeployWebAppStack', {
   /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
 });
 
-new HelloLambdaStack(app, 'HelloLambdaStack', {
-
+new HelloLambdaStack(app, 'HelloLambdaStack', {});
+new ProductServiceLambdaStack(app, 'ProductServiceLambdaStack', {
+  productsTable: dynamoStack.productsTable
 });
-
-new ProductServiceLambdaStack(app, 'ProductServiceLambdaStack', {});
+new ProductSqsStack(app, 'ProductSqsStack');
+new ProductSnsStack(app, 'ProductSnsStack');
 

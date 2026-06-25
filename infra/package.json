@@ -5,19 +5,28 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "populate:products": "node lib/dynamoDb/populateProducts.ts",
+    "populate:stock": "node lib/dynamoDb/populateStock.ts"
   },
   "devDependencies": {
-    "@types/jest": "^30",
-    "@types/node": "^24.10.1",
+    "@types/aws-lambda": "^8.10.162",
+    "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.13.2",
+    "aws-cdk": "2.1126.0",
     "jest": "^30",
     "ts-jest": "^29",
-    "aws-cdk": "2.1126.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1072.0",
+    "@aws-sdk/client-sns": "^3.1075.0",
+    "@types/uuid": "^10.0.0",
     "aws-cdk-lib": "^2.257.0",
-    "constructs": "^10.5.0"
+    "aws-lambda": "^1.0.7",
+    "constructs": "^10.5.0",
+    "uuid": "^14.0.0"
   }
 }
